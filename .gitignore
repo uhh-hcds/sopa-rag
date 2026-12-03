@@ -1,0 +1,156 @@
+# ==========================================
+# Application-Specific (UKE AI Checklist)
+# ==========================================
+# Pre-generated highlight images (regenerate with generate_highlights.py)
+# outputs/
+outputs/chatbot_eval/
+outputs/chatbot_eval*/
+outputs/paper_evaluation/
+output/
+# # Source PDFs — obtain from supervisors, never commit
+# uploads/*.pdf
+# uploads/*.PDF
+# data/*.pdf
+# data/*.PDF
+# data/
+# uploads/
+skills-lock.json
+# ==========================================
+# Databases & SQLite Artifacts
+# ==========================================
+uke_database.db
+*.db
+*.sqlite
+*.sqlite3
+# SQLite auxiliary files (WAL mode, journal, shared memory)
+*.db-wal
+*.db-shm
+*.db-journal
+# ==========================================
+# AI / ML Models & Weights
+# ==========================================
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.gguf
+*.ggml
+models/
+model_cache/
+.cache/
+huggingface/
+.paddleocr/
+.EasyOCR/
+paddle_cache/
+docling_cache/
+docling_models/
+# ==========================================
+# Python Environment & Packaging
+# ==========================================
+venv/
+.venv/
+env/
+ENV/
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+MANIFEST
+# ==========================================
+# Python Cache & Artifacts
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+.pyre/
+.ruff_cache/
+# ==========================================
+# Testing & Coverage
+# ==========================================
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.cover
+nosetests.xml
+pytest.xml
+# ==========================================
+# Secrets & Credentials
+# ==========================================
+.env
+.env.*
+!.env.example
+secrets.py
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+# ==========================================
+# Temporary & Scratch Files
+# ==========================================
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+tmp/
+temp/
+scratch/
+# ==========================================
+# Logs
+# ==========================================
+*.log
+logs/
+log/
+# ==========================================
+# Jupyter Notebooks
+# ==========================================
+.ipynb_checkpoints/
+# ==========================================
+# OS Files
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*~
+# ==========================================
+# Editor & IDE Files
+# ==========================================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+*.code-workspace
+
+# Private/generated runtime data
+# annotated/
+# uploads/
+# outputs/
+# data/
+# uke_database.db
+
+.nfs*

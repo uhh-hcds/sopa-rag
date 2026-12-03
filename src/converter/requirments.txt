@@ -1,0 +1,9 @@
+docling
+docling-core
+easyocr
+pypdf
+pydantic
+numpy
+Pillow
+loguru
+pypdfium2

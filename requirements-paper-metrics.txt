@@ -1,0 +1,4 @@
+# Optional evaluation dependencies; do not install on the model-serving environment.
+ragas==0.4.4
+matplotlib==3.11.2
+matplotlib-venn==1.1.2

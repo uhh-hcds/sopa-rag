@@ -1,0 +1,18 @@
+  services:
+    uke-review:
+      build:
+        context: .
+        dockerfile: Dockerfile
+      image: uke-premedication-review:final
+      container_name: uke-review
+      env_file:
+        - .env
+      ports:
+        - "8090:8080"
+      volumes:
+        - ./uke_database.db:/app/uke_database.db
+        - ./uploads:/app/uploads
+        - ./outputs:/app/outputs
+        - ./annotated:/app/annotated
+        - ./data:/app/data
+      restart: unless-stopped

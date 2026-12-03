@@ -1,0 +1,80 @@
+\ifdefined\paragraph
+  \let\ukeQAEndPreview\relax
+\else
+  \documentclass[11pt,twocolumn]{article}
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[letterpaper,margin=0.8in]{geometry}
+  \usepackage{booktabs,tabularx}
+  \newcommand{\ukeQAEndPreview}{\end{document}}
+  \begin{document}
+\fi
+
+\paragraph{QA evaluation setup.}
+Downstream question answering is evaluated using 80 German question--answer
+pairs derived from five source documents.
+Each case records an expected answer, source document, and physical PDF page.
+Reference answers and page labels are used only for scoring, not for selecting
+the model's context. The baseline uses MedGemma-4B-IT at temperature~0; prompts,
+generation settings, input hashes, and raw model outputs are retained.
+The final answer has no client-imposed token cap, but remains subject to the
+deployed server's context and generation limits.
+
+\paragraph{Document-text baseline.}
+The baseline accesses the original Docling text exports, without querying the
+annotation database. Since the corpus exceeds the model context window, all
+documents are scanned in fixed-order windows with a 10,000-character source budget.
+For each window, the model selects identifiers of 50-word source spans with
+10-word overlap; the application copies the corresponding original text.
+If the accumulated excerpts exceed the synthesis budget, hierarchical selection
+retains at most two model-ranked excerpts per group, or one for groups of fewer
+than four, until the context fits. One final request generates the answer and
+source citations. This is a windowed selection-and-synthesis baseline, not a
+single full-corpus prompt; image-only content is excluded. Invalid generations
+receive one format-only retry. Unresolved invalid identifiers are recorded and
+excluded, and answers with selection warnings are reported separately.
+
+\paragraph{Scoring and reporting.}
+Technical completion is distinguished from answer quality. Source agreement uses
+the best citation per question: 1 for the expected document and page, 0.7 for
+the document only, 0.4 for the page only, and 0 otherwise. Citation validity and
+quotation validity are the fractions of returned references that match the
+supplied corpus metadata and contain a verbatim excerpt on the cited page,
+respectively;
+these fractions are averaged across questions. Cases without citations score
+zero, and execution errors remain in the denominator. These automatic checks
+do not establish medical correctness or semantic support. Abstentions,
+execution failures, and unresolved selection warnings are retained alongside the scores
+(Table~\ref{tab:qa-evaluation}). Across 80 questions, the baseline returned 71
+non-abstaining answers (88.75\%), seven abstentions, and two execution failures.
+Four questions had unresolved selection warnings; three of these returned
+answers, leaving 68 answers without such warnings. Mean source agreement was
+0.6325, citation validity 0.7750, and quotation validity 0.6780. Nevertheless,
+one answer selected a low-risk recommendation when the question specified
+medium/high risk, despite scoring 1 on all three citation diagnostics.
+These results therefore describe source traceability, not clinical accuracy.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\columnwidth}{@{}Xrr@{}}
+\toprule
+Metric & Docling & Annotations \\
+\midrule
+Answered ($n/N$) & 71/80 & \textit{pending} \\
+Execution errors & 2 & \textit{pending} \\
+Selection warnings & 4 & \textit{pending} \\
+Source agreement & 0.6325 & \textit{pending} \\
+Citation validity & 0.7750 & \textit{pending} \\
+Quotation validity & 0.6780 & \textit{pending} \\
+\bottomrule
+\end{tabularx}
+\caption{QA evaluation: Docling-text baseline versus annotation-based QA.
+Scores are question-level means over all 80 cases, not clinical accuracy.
+``Answered'' excludes abstentions and execution errors but may include
+selection warnings. Warning counts indicate affected questions.}
+\label{tab:qa-evaluation}
+\end{table}
+\ukeQAEndPreview

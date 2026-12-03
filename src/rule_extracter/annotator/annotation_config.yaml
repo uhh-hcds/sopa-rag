@@ -1,0 +1,101 @@
+llm:
+  api_url: "http://127.0.0.1:8000/v1/chat/completions"
+  model: "qwen3.6-27b"
+  structured_output_mode: "guided_json"
+  temperature: 0.0
+  max_tokens: 4096
+  timeout_seconds: 300
+  allow_json_extraction_fallback: true
+  enable_thinking: false
+
+annotation:
+  min_section_chars: 5
+  max_chunk_chars: 6000
+  chunk_overlap_chars: 400
+  max_spans_per_chunk: 12
+  max_annotations_per_rule_unit: 12
+  rule_expansion_max_chars: 2400
+  supporting_context_chars: 1200
+  # Generate a German clinical narrative for each final annotation while its
+  # complete SOP rule unit and surrounding context are still available.
+  contextual_summaries_enabled: true
+  require_contextual_summaries: true
+  summary_batch_size: 8
+  summary_context_chars: 1600
+  summary_min_chars: 30
+  summary_max_chars: 1000
+  summary_max_tokens: 4096
+  summary_temperature: 0.0
+  semantic_coverage_enabled: true
+  retry_uncovered_structural_groups: true
+  max_semantic_coverage_retries: 4
+  batch_retry_token_multiplier: 2.0
+  batch_retry_max_tokens: 8192
+  skip_numeric_section_titles: true
+  use_joint_annotation_extraction: true
+  field_extractors:
+    context: true
+    recommendation: true
+    actions: true
+    timing: true
+    logic: true
+
+parser:
+  # Stop all text and visual annotation work at the bibliography.
+  stop_at_section_titles:
+    - Literaturverzeichnis
+  sanitize_with_pdf_text: true
+  pdf_text_min_similarity: 0.62
+  pdf_text_min_token_overlap: 0.55
+  pdf_text_bbox_padding: 0.003
+  boilerplate_top_margin: 0.11
+  boilerplate_bottom_margin: 0.90
+  boilerplate_min_page_occurrences: 2
+  ignored_blob_types:
+    - picture
+    - image
+  start_section_on_headers: true
+  respect_blob_section_title: true
+  preserve_structural_metadata: true
+  decompose_tables: true
+  suppress_duplicate_table_children: true
+  content_blob_types:
+    - text
+    - list_item
+    - table
+    - footnote
+    - caption
+    - table_cell
+    - table_row
+
+output:
+  write_evidence_sidecar: true
+  write_rejected_sidecar: true
+  # Preserve rendered pages/images if a run fails so it can be resumed without
+  # rendering the PDF again. Successful runs still clean the temporary folder.
+  preserve_failed_workspace: true
+  # Keep the doctor/RAG-facing record identical to the original compact schema.
+  # Structural evidence, validation and generation traces are written once to
+  # the evidence sidecar and joined through the existing annotation id.
+  annotation_evidence_mode: "direct_only"
+  audit_schema_version: "annotation-audit-v1"
+
+logging:
+  level: "INFO"
+  log_canonical_preview_chars: 800
+
+vision:
+  enabled: true
+  use_page_snapshots: true
+  max_annotations_per_visual: 12
+  max_evidence_units_per_visual: 24
+  max_evidence_pages_per_visual: 3
+  evidence_conversion_batch_size: 6
+  retry_uncovered_evidence_units: true
+  semantic_coverage_enabled: true
+  max_flowchart_paths: 64
+  require_structured_visual_evidence: true
+  batch_retry_token_multiplier: 2.0
+  batch_retry_max_tokens: 8192
+  repair_semantic_issues: true
+  preserve_unresolved_evidence: true
