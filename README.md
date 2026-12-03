@@ -78,15 +78,23 @@ SOPA-RAG is a FastAPI web application built on a SQLite annotation store. Two wo
               MiniLM + FAISS (dense)        with PDF/page citations
 ```
 
-### 2.1 Knowledge extraction and clinical review
+### 2.1 PDF conversion
 
-**PDF conversion.** [Docling](https://github.com/docling-project/docling) converts each SOP into structured text, with OCR configured for German and English using EasyOCR. Table structure is recognized with TableFormer in accurate mode. Extracted blocks retain their page numbers and normalized bounding boxes, while tables and figures are exported as images for visual annotation.
+[Docling](https://github.com/docling-project/docling) converts each SOP into structured JSON/Markdown. The converter (`src/converter/`) uses:
+
+- the **Docling layout model** to recover page layout, keeping page numbers and **bounding boxes normalized to the page size** for every text block and table, so evidence can be highlighted at any resolution;
+- **TableFormer** in accurate mode to recover table structure;
+- **EasyOCR** configured for German and English.
+
+Cleanup steps restore the reading order of two-column pages, map symbol fonts (e.g. recommendation-grade arrows) to standard characters, cross-check the text against the PDF's own text layer, and remove recurring headers and footers. Tables are saved as high-resolution images for the vision-language model, with the recognized cell structure kept as a fallback.
+
+### 2.2 Knowledge extraction and clinical review
 
 **Annotation.** Qwen3.6-27B annotates narrative text, exported tables, and figures. Each annotation contains the supporting evidence, a clinical summary, relevant context and conditions, the recommendation type, strength and certainty, actions, and timing. Automated checks verify that recorded details are supported by the linked evidence and appear in the appropriate fields. If a check fails, the system sends the annotation and the issue back to the model for one repair attempt. If the issue remains unresolved, the annotation's certainty is set to *speculative*.
 
 **Clinical review.** Annotations and their original model outputs are stored in SQLite. Clinicians can accept, edit, or reject each annotation. For opposing accept and reject votes, an administrator can use a majority vote or review the decisions directly. When reviewers submit different edits, the administrator compares the proposed versions and selects the canonical one. These disagreements are treated as conflicts, and the annotation is not available for question answering until resolved. The original model output is never overwritten, and every action is recorded in an audit log.
 
-### 2.2 Clinical question answering
+### 2.3 Clinical question answering
 
 Verified annotations are indexed for both keyword and semantic search:
 
@@ -237,15 +245,34 @@ See [`DOCKER_DEPLOY.md`](DOCKER_DEPLOY.md) for details.
 
 ### 6.3 Full pipeline (GPU server)
 
-Converting and annotating new PDFs needs the full dependency set, local Docling/EasyOCR weights, and a running annotation model.
+Converting and annotating new PDFs needs the full dependency set, local Docling/EasyOCR weights, and a running annotation model. `torch`, `docling`, `paddlepaddle`, and `easyocr` need CUDA.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-The pipeline expects:
+**Docling and EasyOCR weights.** Download the models into `../models/docling/`, next to the repository folder:
 
-- Docling models and EasyOCR weights (German and English) available locally;
+```bash
+pip install -U huggingface_hub
+mkdir -p ../models/docling/EasyOcr
+
+hf download docling-project/docling-models               --local-dir ../models/docling/docling-project--docling-models
+hf download docling-project/docling-layout-heron         --local-dir ../models/docling/docling-project--docling-layout-heron
+hf download docling-project/CodeFormulaV2                --local-dir ../models/docling/docling-project--CodeFormulaV2
+hf download docling-project/DocumentFigureClassifier-v2.5 --local-dir ../models/docling/docling-project--DocumentFigureClassifier-v2.5
+
+wget -O ../models/docling/EasyOcr/craft_mlt_25k.zip https://github.com/JaidedAI/EasyOCR/releases/download/pre-v1.1.6/craft_mlt_25k.zip
+wget -O ../models/docling/EasyOcr/latin_g2.zip      https://github.com/JaidedAI/EasyOCR/releases/download/v1.3/latin_g2.zip
+unzip -o ../models/docling/EasyOcr/craft_mlt_25k.zip -d ../models/docling/EasyOcr
+unzip -o ../models/docling/EasyOcr/latin_g2.zip      -d ../models/docling/EasyOcr
+rm ../models/docling/EasyOcr/*.zip
+```
+
+The converter reads `../models/docling` through `DOCLING_DATA_DIR`. EasyOCR weights must be in `../models/docling/EasyOcr/` (`craft_mlt_25k.pth`, `latin_g2.pth`). The Docling conversion module is documented in [`src/converter/README.md`](src/converter/README.md).
+
+The pipeline also expects:
+
 - an OpenAI-compatible server for **Qwen3.6-27B**, configured in `src/rule_extracter/annotator/annotation_config.yaml`;
 - an OpenAI-compatible server for **MedGemma-4B-IT** for question answering.
 
