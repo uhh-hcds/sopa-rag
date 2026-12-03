@@ -15,6 +15,7 @@ Narges Baba Ahmadi¹ · Niloufar Baba Ahmadi¹ · Pablo Perez¹ · Devansh Adwan
 ![SQLite](https://img.shields.io/badge/database-SQLite-003B57.svg)
 ![Docker](https://img.shields.io/badge/deploy-Docker%20(CPU)-2496ED.svg)
 ![Status](https://img.shields.io/badge/status-demo%20system-orange.svg)
+![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey.svg)
 
 </div>
 
@@ -166,7 +167,8 @@ sopa-rag/
 ├── requirements-paper-metrics.txt
 ├── Dockerfile                  # CPU-only image for the web tier
 ├── docker-compose.yml          # Compose service with persistent volumes
-└── DOCKER_DEPLOY.md            # Deployment notes
+├── DOCKER_DEPLOY.md            # Deployment notes
+└── LICENSE                     # Creative Commons Attribution 4.0 International
 ```
 
 Generated and restricted artifacts are not part of the public repository:
@@ -316,4 +318,12 @@ If you use SOPA-RAG in your work, please cite:
 
 ## 11. License
 
-The source code is provided for research and review purposes. The source SOP PDFs, extraction outputs, and database belong to the clinical partners; do not redistribute them without permission.
+This repository is licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license. See [`LICENSE`](LICENSE) for the full legal code.
+
+You may share and adapt the material for any purpose, including commercially, provided that you:
+
+- give appropriate credit to the authors;
+- provide a link to the license; and
+- indicate if changes were made.
+
+The source SOP PDFs, extraction outputs, and database belong to the clinical partners and are **not** covered by this license; do not redistribute them without permission.
