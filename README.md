@@ -6,9 +6,11 @@
 
 **System Demonstration — NAACL (under review)**
 
-Narges Baba Ahmadi¹ · Niloufar Baba Ahmadi¹ · Pablo Perez¹ · Devansh Adwani¹ · Saber Failiahmadi¹ · Sören Spiegel² · Jan Strich¹
+Narges Baba Ahmadi¹ · Saber Fazliahmadi¹ · Pablo Perez¹ · Niloufar Baba Ahmadi¹ · Devansh Adwani¹ · Reza Eftekharzadeh² · Sören Spiegel³ · Jan Strich¹
 
-¹ Hub of Computing and Data Science (HCDS) · ² Trustworthy Artificial Intelligence (TAI) · University of Hamburg, Germany
+¹ Hub of Computing and Data Science (HCDS), University of Hamburg, Germany<br>
+² Department of Anesthesiology, University Medical Center Hamburg-Eppendorf (UKE), Germany<br>
+³ Institute for Applied Medical Informatics, University Medical Center Hamburg-Eppendorf (UKE), Germany
 
 ![Python](https://img.shields.io/badge/python-3.11-blue.svg)
 ![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688.svg)
