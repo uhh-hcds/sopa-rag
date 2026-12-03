@@ -298,25 +298,7 @@ The evaluated knowledge base consists of SOPs rather than patient records, and t
 
 ---
 
-## 10. Citation
-
-If you use SOPA-RAG in your work, please cite:
-
-```bibtex
-@inproceedings{soparag2027,
-  title     = {Clinician-in-the-loop {RAG} for Medical Guidelines},
-  author    = {Baba Ahmadi, Narges and Baba Ahmadi, Niloufar and Perez, Pablo
-               and Adwani, Devansh and Failiahmadi, Saber and Spiegel, S{\"o}ren
-               and Strich, Jan},
-  booktitle = {Proceedings of the NAACL System Demonstrations},
-  year      = {2027},
-  note      = {Under review}
-}
-```
-
----
-
-## 11. License
+## 10. License
 
 This repository is licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license. See [`LICENSE`](LICENSE) for the full legal code.
 
