@@ -19,6 +19,8 @@ Narges Baba Ahmadi¹ · Saber Fazliahmadi¹ · Pablo Perez¹ · Niloufar Baba Ah
 ![Status](https://img.shields.io/badge/status-demo%20system-orange.svg)
 ![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey.svg)
 
+**[Live Demo →](https://sopa-rag.demo.hcds.uni-hamburg.de/)**
+
 </div>
 
 > [!WARNING]
@@ -97,6 +99,8 @@ MedGemma-4B-IT generates the answer from the retrieved annotations. The prompt i
 ---
 
 ## 3. Demonstration
+
+A live demo is available at **[sopa-rag.demo.hcds.uni-hamburg.de](https://sopa-rag.demo.hcds.uni-hamburg.de/)**.
 
 SOPA-RAG runs in the browser with personal accounts. Reviewers check and correct annotations; administrators additionally upload documents, manage users, inspect logs, settle disagreements, and download the curated knowledge base. The demo focuses on three main views:
 
