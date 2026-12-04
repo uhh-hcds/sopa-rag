@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Checklist Factory - UKE Premedication</title>
+    <title>SOPA RAG</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -573,11 +573,11 @@
 
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
         <div class="container-fluid px-4">
-            <a class="navbar-brand fw-bold" href="/dashboard"><i class="bi bi-hospital me-2"></i>AI Checklist Factory</a>
+            <a class="navbar-brand fw-bold" href="/dashboard"><i class="bi bi-hospital me-2"></i>SOPA RAG</a>
             <div class="d-flex align-items-center">
                 <span class="text-white me-4">
-                    <i class="bi bi-person-circle me-1"></i> Dr. {{ username }} 
-                    <span class="badge bg-light text-dark ms-1">{{ role }}</span>
+                    <i class="bi bi-person-circle me-1"></i> {{ username }}
+                    <span class="badge bg-light text-dark ms-1">{{ 'Doctor' if role == 'Normal User' else role }}</span>
                 </span>
                 <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
             </div>
@@ -610,11 +610,6 @@
             <li class="nav-item" role="presentation">
                 <button class="nav-link fw-bold" id="users-tab" data-bs-toggle="pill" data-bs-target="#users" type="button" role="tab">
                     <i class="bi bi-person-gear me-1"></i> Users
-                </button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link fw-bold" id="settings-tab" data-bs-toggle="pill" data-bs-target="#settings" type="button" role="tab">
-                    <i class="bi bi-gear me-1"></i> Settings
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -960,40 +955,7 @@
             </div>
             {% endif %}
 
-            <!-- TAB 5: Settings (Admin Only) -->
-            {% if role == 'Admin' %}
-            <div class="tab-pane fade" id="settings" role="tabpanel">
-                <div class="library-card" style="max-width:540px">
-                    <h5 class="fw-bold mb-4">
-                        <i class="bi bi-gear-fill me-2 text-primary"></i>Admin Settings
-                    </h5>
-
-                    <!-- Consensus threshold -->
-                    <div class="card border-0 shadow-sm p-3 mb-4">
-                        <label class="fw-bold mb-1">Consensus Confirmation Target (N)</label>
-                        <p class="text-muted small mb-3">
-                            Informational target shown as <strong>X/N</strong> in Team Reviews: how many
-                            reviewers have explicitly confirmed or refined a rule. Under Default
-                            Acceptance this no longer gates the export — a rule is export- and
-                            RAG-eligible unless it is rejected, has an unresolved vote conflict,
-                            or has multiple unresolved edited versions.
-                        </p>
-                        <div class="d-flex align-items-center gap-3">
-                            <input type="number" class="form-control" id="consensus-n-input"
-                                   min="1" max="20" value="2" style="width:90px">
-                            <button class="btn btn-primary" onclick="saveSettings()">
-                                <i class="bi bi-check-lg me-1"></i>Save
-                            </button>
-                            <span class="text-success fw-semibold small d-none" id="settings-saved-badge">
-                                <i class="bi bi-check-circle-fill me-1"></i>Saved
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {% endif %}
-
-            <!-- TAB 6: System Logs (Admin Only) -->
+            <!-- TAB 5: System Logs (Admin Only) -->
             {% if role == 'Admin' %}
             <div class="tab-pane fade" id="logs" role="tabpanel">
                 <div class="library-card">
@@ -1376,7 +1338,6 @@
             if (currentDocId) loadTeamReviews(currentDocId);
         });
         document.getElementById('users-tab')?.addEventListener('show.bs.tab', loadUsers);
-        document.getElementById('settings-tab')?.addEventListener('show.bs.tab', loadSettings);
 
         function showErrorToast(message) {
             document.getElementById('errorToastBody').innerText = message;
@@ -1455,7 +1416,7 @@
                 const badge = document.getElementById('annotations-tab-badge');
                 if (badge) { badge.textContent = totalRules; badge.style.display = ''; }
 
-                document.title = `${docId} — AI Checklist Factory`;
+                document.title = `${docId} — SOPA RAG`;
                 document.getElementById('jump-unreviewed-btn')?.classList.remove('d-none');
                 document.getElementById('all-reviewed-banner')?.classList.add('d-none');
                 updateProgressBar();
@@ -3138,36 +3099,6 @@
                 loadUsers();
             } catch {
                 showErrorToast('Failed to update user.');
-            }
-        }
-
-        // Settings (Admin Only)
-        // ----------------------------------------------------
-        async function loadSettings() {
-            try {
-                const res = await fetch('/api/settings');
-                if (!res.ok) return;
-                const data = await res.json();
-                const input = document.getElementById('consensus-n-input');
-                if (input && data.consensus_n) input.value = data.consensus_n;
-            } catch { /* silent */ }
-        }
-
-        async function saveSettings() {
-            const n = parseInt(document.getElementById('consensus-n-input').value, 10);
-            try {
-                const res = await fetch('/api/settings', {
-                    method: 'PUT',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({consensus_n: n})
-                });
-                const data = await res.json();
-                if (!res.ok) { showErrorToast(data.error || 'Failed to save.'); return; }
-                const badge = document.getElementById('settings-saved-badge');
-                badge.classList.remove('d-none');
-                setTimeout(() => badge.classList.add('d-none'), 3000);
-            } catch {
-                showErrorToast('Failed to save settings.');
             }
         }
 
