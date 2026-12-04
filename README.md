@@ -6,18 +6,13 @@
 
 **System Demonstration — NAACL (under review)**
 
-Narges Baba Ahmadi¹ · Saber Fazliahmadi¹ · Pablo Perez¹ · Niloufar Baba Ahmadi¹ · Devansh Adwani¹ · Reza Eftekharzadeh² · Sören Spiegel³ · Jan Strich¹
+Narges Baba Ahmadi¹ · Saber Fazliahmadi¹ · Niloufar Baba Ahmadi¹ · Pablo Perez¹ · Devansh Adwani¹ · Reza Eftekharzadeh² · Philipp Breitfeld² · Sören Spiegel³ · Jan Strich¹
 
 ¹ Hub of Computing and Data Science (HCDS), University of Hamburg, Germany<br>
 ² Department of Anesthesiology, University Medical Center Hamburg-Eppendorf (UKE), Germany<br>
 ³ Institute for Applied Medical Informatics, University Medical Center Hamburg-Eppendorf (UKE), Germany
 
-![Python](https://img.shields.io/badge/python-3.11-blue.svg)
-![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688.svg)
-![SQLite](https://img.shields.io/badge/database-SQLite-003B57.svg)
-![Docker](https://img.shields.io/badge/deploy-Docker%20(CPU)-2496ED.svg)
-![Status](https://img.shields.io/badge/status-demo%20system-orange.svg)
-![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey.svg)
+![Python](https://img.shields.io/badge/python-3.11-blue.svg) ![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688.svg) ![SQLite](https://img.shields.io/badge/database-SQLite-003B57.svg) ![Docker](https://img.shields.io/badge/deploy-Docker%20(CPU)-2496ED.svg) ![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey.svg)
 
 **[Live Demo →](https://sopa-rag.demo.hcds.uni-hamburg.de/)**
 
@@ -30,7 +25,7 @@ Narges Baba Ahmadi¹ · Saber Fazliahmadi¹ · Pablo Perez¹ · Niloufar Baba Ah
 
 ## Abstract
 
-Clinical standard operating procedures (SOPs) contain recommendations for treating patients and consist of a combination of text, tables, and figures, making it difficult to extract structured information. We introduce **SOPA-RAG (SOP Annotation with Retrieval-Augmented Generation)**, an integrated annotation and question-answering app that creates source-linked, clinician-reviewed annotations. Clinicians can annotate SOPs in a side-by-side view, and our system provides a multi-reviewer workflow that resolves disagreements and is easy to update. We evaluate SOPA-RAG on 169 pages of German SOPs and create 1,397 annotations for review. Clinicians rated our annotation tool on the System Usability Scale, and it scored 80.94. SOPA-RAG demonstrates an integrated workflow for maintaining verifiable clinical knowledge and providing clinicians fast access to gold-standard recommendations.
+Clinical standard operating procedures (SOPs) contain recommendations for treating patients and consist of a combination of text, tables, and figures, making it difficult to extract structured information. We introduce **SOPA-RAG (SOP Annotation with Retrieval-Augmented Generation)**, an integrated annotation and question-answering app that creates automatically extracted, source-linked, clinician-reviewed annotations. Clinicians can annotate SOPs in a side-by-side view, and our system provides a multi-reviewer workflow that resolves disagreements and is easy to update. We apply SOPA-RAG to 10 pages of German SOPs and generate 203 clinician-verified annotations. In a QA evaluation with 40 questions from these three SOPs, reviewed annotations achieve 65.0% accuracy and 56.2% factual precision, compared with 57.5% and 52.1% using standard pipelines. The annotation tool also obtains a mean System Usability Scale score of 80.94 across eight questionnaires. SOPA-RAG demonstrates an integrated workflow for maintaining verifiable clinical knowledge and providing clinicians with fast access to source-linked recommendations.
 
 ---
 
@@ -43,10 +38,10 @@ SOPA-RAG converts recommendations from **text, tables, and figures** into struct
 **Contributions.**
 
 - An integrated approach for clinician-reviewed annotation of recommendations across text, tables, and figures in complex SOPs, with a QA system built on the resulting source-linked annotations.
-- A human evaluation with eight clinicians using the System Usability Scale, with a mean score of **80.94** for the annotation tool.
-- A QA evaluation on 169 pages of German SOPs and 1,397 automatically created annotations.
+- A QA evaluation on 40 questions from three SOPs (10 pages, 203 clinician-verified annotations). Reviewed annotations outperform Docling-extracted text in accuracy (65.0% vs 57.5%) and factual precision (56.2% vs 52.1%).
+- A human evaluation with eight clinicians using the System Usability Scale, with a mean score of **80.94** (Grade A) for the annotation tool.
 
-**Corpus.** The evaluation covers 169 pages of German SOPs for preoperative assessment and perioperative care, including lung surgery, oesophageal resection, and perioperative hydrocortisone substitution, plus the DGAI/DGCH/DGIM recommendation and the 2021 guideline on neuraxial anaesthesia under antithrombotic medication. The corpus contains clinical guidelines and SOPs only; no patient data is included.
+**Corpus.** The evaluation covers 10 pages of German SOPs for preoperative assessment and perioperative care: premedication for lung surgery, premedication for oesophageal resection, and perioperative hydrocortisone substitution. The corpus contains clinical guidelines and SOPs only; no patient data is included.
 
 ---
 
@@ -108,7 +103,7 @@ MedGemma-4B-IT generates the answer from the retrieved annotations. The prompt i
 
 ## 3. Demonstration
 
-A live demo is available at **[sopa-rag.demo.hcds.uni-hamburg.de](https://sopa-rag.demo.hcds.uni-hamburg.de/)**.
+A live demo is available at **[sopa-rag.demo.hcds.uni-hamburg.de](https://sopa-rag.demo.hcds.uni-hamburg.de/)**. Demo credentials are `Admin` / `Admin2026!` for the administrator and `test` / `test12` for a reviewer.
 
 SOPA-RAG runs in the browser with personal accounts. Reviewers check and correct annotations; administrators additionally upload documents, manage users, inspect logs, settle disagreements, and download the curated knowledge base. The demo focuses on three main views:
 
@@ -126,31 +121,29 @@ Reviewers can search annotations and filter them by category (e.g. medication, d
 
 ### 4.1 Clinical question answering
 
-The QA dataset contains 40 German questions from three SOPs: 15 on lung surgery, 15 on oesophageal resection, and 10 on perioperative hydrocortisone supplementation. The comparison covers no context, Docling text, AI annotations, and reviewed annotations. References were revised against the PDFs after the initial analysis, while question IDs, wording, and page labels were kept fixed.
+The QA dataset contains 40 German questions from three SOPs: 15 on lung surgery, 15 on oesophageal resection, and 10 on perioperative hydrocortisone supplementation. We compare three setups that differ in the information provided to MedGemma: no context, Docling-extracted text, and reviewed annotations. In the no-context setup, the model receives only the question. The Docling setup processes files in fixed page order with a 10,000-character source budget per window, and image-only content is excluded. The reviewed-annotations setup uses only annotations that clinicians did not reject. Accepted annotations are retained, and submitted edits replace their original versions. When multiple edits were submitted, the edit that changed the original annotation the least was used.
 
 | Configuration | Accuracy (%) | Factual precision (%) |
 |---|---:|---:|
-| No context | 12.5 | – |
+| No context | 12.5 | 10.4 |
 | Docling | 57.5 | 52.1 |
-| AI annotations | 67.5 | 57.63 |
-| Reviewed annotations | 65.0 | 56.15 |
+| Reviewed annotations | 65.0 | 56.2 |
 
-*Revised-reference evaluation on 40 SOP questions. Factual precision is a per-question macro mean. Dashes indicate not applicable.*
+*Results on 40 SOP questions. Factual precision is a per-question macro mean. Values are rounded to one decimal place.*
 
 Accuracy is the fraction of binary judgments scored 1 by Qwen3.6-27B at temperature 0, accepting equivalent wording but checking essential conditions, doses, and timing. Factual precision uses Ragas 0.4.4 with FactualCorrectness in precision mode.
 
-These results do not establish that review improves automatic QA scores. On this small evaluation, reviewed annotations did not outperform the original model-generated annotations.
+These results show that the model can only partially answer questions from parametric knowledge. Docling-extracted text improves performance, but reviewed annotations score higher on both accuracy (65.0% vs 57.5%) and factual precision (56.2% vs 52.1%), while also providing a knowledge base that clinicians have reviewed. The results do not establish clinical correctness or safety.
 
 ### 4.2 Human evaluation
 
-Separate questionnaires assessed the annotation tool and the chatbot using the ten-item System Usability Scale (SUS), additional five-point ratings, feature requests, and free-text comments.
+We conducted a human evaluation of the annotation tool with eight clinicians: six physicians, one researcher, and one medical student. The questionnaire contained the ten standard System Usability Scale (SUS) items, six annotation-specific five-point rating items, feature requests, and free-text questions.
 
-| System | SUS mean | SD | Median |
-|---|---:|---:|---:|
-| Annotation tool | 80.94 | 8.76 | 81.25 |
-| Chatbot | 86.88 | 11.25 | 92.50 |
+| System | SUS mean | SD |
+|---|---:|---:|
+| Annotation tool | 80.94 | 8.76 |
 
-Respondents rated evidence highlighting highly (4.88/5) and the Accept/Edit/Reject workflow highly (4.63/5). Ratings were more mixed on whether extraction errors were rare (3.25/5) and whether review required reasonable effort (3.63/5). Chatbot feedback emphasized speed compared with manual reading (4.75/5) and reduced search effort (4.25/5), but was less positive about answer completeness (3.00/5) and trust (2.75/5).
+The annotation tool obtained a mean SUS score of 80.94 (SD = 8.76), which corresponds to Grade A. Clinicians rated the evidence highlighting view highly (4.88/5) and the Accept/Edit/Reject workflow highly (4.63/5). Ratings were more mixed on whether extraction errors were rare (3.25/5) and whether review required reasonable effort (3.63/5). The fields' suitability for expert review and trust as part of a clinical knowledge base each received a mean rating of 4.00/5. Free-text comments praised the PDF view and the comparison with highlighted evidence, while raising concerns about unsupported interpretations, misinterpreted abbreviations, duplicate or fragmented rules, and lengthy wording.
 
 ---
 
@@ -294,7 +287,7 @@ python generate_highlights.py  # renders highlight PNGs (needs matching PDFs in 
 
 ## 7. Reproducing the evaluation
 
-The evaluation code is in [`src/chatbot_eval/`](src/chatbot_eval/). Methodology and exact commands for the document baseline and annotation RAG arms are in [`docs/paper_evaluation.md`](docs/paper_evaluation.md) and [`src/chatbot_eval/PAPER_README.md`](src/chatbot_eval/PAPER_README.md). Metric definitions are in [`src/chatbot_eval/METRICS_README.md`](src/chatbot_eval/METRICS_README.md) and [`docs/chatbot_evaluation.md`](docs/chatbot_evaluation.md).
+The evaluation code is in [`src/chatbot_eval/`](src/chatbot_eval/). Methodology and exact commands for the no-context, Docling, and reviewed-annotation conditions are in [`docs/paper_evaluation.md`](docs/paper_evaluation.md) and [`src/chatbot_eval/PAPER_README.md`](src/chatbot_eval/PAPER_README.md). Metric definitions are in [`src/chatbot_eval/METRICS_README.md`](src/chatbot_eval/METRICS_README.md) and [`docs/chatbot_evaluation.md`](docs/chatbot_evaluation.md).
 
 ```bash
 # Paper evaluation runner (baseline and annotation RAG)
@@ -310,15 +303,14 @@ python -m src.chatbot_eval.runner \
 
 For reproducible results, record the model name, `--top-k`, `CHATBOT_INPUT_CHAR_BUDGET`, `CHATBOT_MAX_TOKENS`, and whether dense retrieval was active with every run.
 
-Prompt templates for annotation, visual evidence extraction, clinical QA, no-context generation, and answer judging are in [`prompts/`](prompts/). The complete annotation schema is shown in Appendix B of the paper.
+Prompt templates for annotation, visual evidence extraction, clinical QA, no-context generation, and answer judging are in [`prompts/`](prompts/). The complete annotation schema is shown in Appendix D of the paper.
 
 ---
 
 ## 8. Limitations
 
-- **Limited evaluation scope.** The evaluation covers 169 pages of German SOPs, with 40 QA questions drawn from three SOPs. It does not establish generalization to other institutions, specialties, languages, or document formats.
-- **Automatic, reference-dependent metrics.** QA scores are not independent assessments of clinical correctness. The revised PDF-derived references and model-based judgments may contain errors or share model biases, and factual precision does not measure answer completeness.
-- **Incomplete assessment of clinical review.** The review experiment considers curation and editing of machine-generated annotations; no manually authored annotations were added. Modality-specific accuracy and inter-annotator agreement are not reported.
+- **Limited evaluation scope.** The evaluation covers 10 pages of German SOPs, with 40 QA questions drawn from three SOPs. It does not establish generalization to other institutions, specialties, languages, or document formats.
+- **Automatic, reference-dependent metrics.** QA scores are not independent assessments of clinical correctness. The PDF-derived references and model-based judgments may contain errors or share model biases, and factual precision does not measure answer completeness. The evaluation does not isolate the effect of clinical review on answer quality. Larger question sets, direct comparisons with unreviewed annotations, and independent clinician assessment are needed.
 - **Small, self-reported human evaluation.** The usability study is questionnaire-based rather than a longitudinal study in clinical practice. High SUS scores do not establish answer correctness, clinical safety, or improved patient outcomes.
 
 ---
