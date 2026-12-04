@@ -1,14 +1,14 @@
   services:
-    uke-review:
+    sopa:
       build:
         context: .
         dockerfile: Dockerfile
-      image: uke-premedication-review:final
-      container_name: uke-review
+      image: sopa-rag:final
+      container_name: sopa-rag-authenticated-review
       env_file:
         - .env
       ports:
-        - "8090:8080"
+        - "8065:8080"
       volumes:
         - ./uke_database.db:/app/uke_database.db
         - ./uploads:/app/uploads
