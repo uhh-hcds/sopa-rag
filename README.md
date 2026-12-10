@@ -198,7 +198,7 @@ uke_database.db                 # SQLite database (created on first start)
 
 ```bash
 # 1. Clone
-git clone <repository-url>
+git clone https://github.com/uhh-hcds/sopa-rag.git
 cd sopa-rag
 
 # 2. Virtual environment
